@@ -1,6 +1,6 @@
 package dio.patterns.singleton;
 
-public enum Tipo {
+public enum TipoEnum {
     DOMESTICO,
     MILITAR
 }
