@@ -17,10 +17,6 @@ public final class Robo {
     private final String nome;
     private MovimentoEnum movimento;
 
-    public TipoEnum getTipo() {
-        return tipo;
-    }
-
     /**
      * Cria o robô com as opções do usuário ou com opções padrão.
      */
@@ -50,5 +46,19 @@ public final class Robo {
             throw new IllegalStateException("O robô ainda não foi configurado! Chame configurar() primeiro.");
         }
         return robo;
+    }
+
+    public TipoEnum getTipo() {
+        return tipo;
+    }
+
+    public void cumprimentar() {
+        String saudacao = tipo == DOMESTICO ? "Olá!" : "Saudações.";
+
+        System.out.println(cor.colorir(saudacao + " Meu nome é " + nome + ".\n"));
+    }
+
+    public void locomover(MovimentoEnum movimento) {
+        movimento.andar();
     }
 }

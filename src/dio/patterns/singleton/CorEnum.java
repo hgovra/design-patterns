@@ -1,6 +1,9 @@
 package dio.patterns.singleton;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 public enum CorEnum {
+    PADRAO("\u001B[0m"),
     AMARELO("\u001B[33m"),
     VERMELHO("\u001B[31m"),
     AZUL("\u001B[34m"),
@@ -9,7 +12,7 @@ public enum CorEnum {
         public String colorir(String texto) {
             var sb = new StringBuilder();
             for (int i = 0; i < texto.length(); i++) {
-                sb.append(TONS_CAMUFLAGEM[i % TONS_CAMUFLAGEM.length])
+                sb.append(TONS_CAMUFLAGEM[ThreadLocalRandom.current().nextInt(TONS_CAMUFLAGEM.length)])
                         .append(texto.charAt(i));
             }
             return sb.append(RESET).toString();

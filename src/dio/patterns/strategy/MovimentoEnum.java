@@ -6,7 +6,7 @@ public enum MovimentoEnum {
         public void andar() {
             System.out.println("↑");
             System.out.println("↑");
-            System.out.println("↑");
+            System.out.println("↑\n");
         }
     },
     TRAS {
@@ -14,19 +14,19 @@ public enum MovimentoEnum {
         public void andar() {
             System.out.println("↓");
             System.out.println("↓");
-            System.out.println("↓");
+            System.out.println("↓\n");
         }
     },
     ESQUERDA {
         @Override
         public void andar() {
-            System.out.println("← ← ←");
+            System.out.println("← ← ←\n");
         }
     },
     DIREITA {
         @Override
         public void andar() {
-            System.out.println("→ → →");
+            System.out.println("→ → →\n");
         }
     };
 
