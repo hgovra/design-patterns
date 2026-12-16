@@ -52,6 +52,10 @@ public final class Robo {
         return tipo;
     }
 
+    public CorEnum getCor() {
+        return cor;
+    }
+
     public void cumprimentar() {
         String saudacao = tipo == DOMESTICO ? "Olá!" : "Saudações.";
 
@@ -59,6 +63,6 @@ public final class Robo {
     }
 
     public void locomover(MovimentoEnum movimento) {
-        movimento.andar();
+        movimento.andar(cor);
     }
 }

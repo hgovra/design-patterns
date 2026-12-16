@@ -1,3 +1,4 @@
+import dio.patterns.facade.OperacaoFacade;
 import dio.patterns.singleton.CorEnum;
 import dio.patterns.singleton.Robo;
 import dio.patterns.strategy.MovimentoEnum;
@@ -16,6 +17,7 @@ import static dio.patterns.strategy.MovimentoEnum.*;
 public class Main {
     static Scanner scanner;
     static Robo robo;
+    static OperacaoFacade operacoes;
 
     public static void main(String[] args) {
         scanner = new Scanner(System.in);
@@ -56,6 +58,7 @@ public class Main {
         var nome = nomeOpcao.isEmpty() ? null : nomeOpcao;
 
         robo = configurar(tipo, cor, nome);
+        operacoes = new OperacaoFacade(robo, cor);
 
         robo.cumprimentar();
         aguardar(Duration.ofMillis(500));
@@ -99,11 +102,15 @@ public class Main {
         int opcaoMenu = lerOpcao(scanner, null, List.of(
                 "Locomover",
                 "Atacar inimigo",
-                "Limpar casa"), cor);
+                "Limpar casa",
+                "Entrar em repouso"), cor);
         aguardar(Duration.ofMillis(500));
 
         switch (opcaoMenu) {
             case 1 -> locomover(cor);
+            case 2 -> atacarInimigo(cor);
+            case 3 -> limparCasa(cor);
+            case 4 -> entrarEmRepouso(cor);
         }
     }
 
@@ -131,5 +138,20 @@ public class Main {
         } else {
             mostrarMenuInicial(cor);
         }
+    }
+
+    private static void atacarInimigo(CorEnum cor) {
+        operacoes.atacarInimigo();
+        mostrarMenuInicial(cor);
+    }
+
+    private static void limparCasa(CorEnum cor) {
+        operacoes.limparCasa();
+        mostrarMenuInicial(cor);
+    }
+
+    private static void entrarEmRepouso(CorEnum cor) {
+        operacoes.cochilar(scanner);
+        mostrarMenuInicial(cor);
     }
 }
