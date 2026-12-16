@@ -12,6 +12,7 @@ public enum ArmaEnum implements Ferramenta {
         this.arma = arma;
     }
 
+    @Override
     public String nome() {
         return arma;
     }

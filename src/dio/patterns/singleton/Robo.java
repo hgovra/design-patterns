@@ -15,7 +15,6 @@ public final class Robo {
     private final TipoEnum tipo;
     private final CorEnum cor;
     private final String nome;
-    private MovimentoEnum movimento;
 
     /**
      * Cria o robô com as opções do usuário ou com opções padrão.

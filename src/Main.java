@@ -1,7 +1,6 @@
 import dio.patterns.facade.OperacaoFacade;
 import dio.patterns.singleton.CorEnum;
 import dio.patterns.singleton.Robo;
-import dio.patterns.strategy.MovimentoEnum;
 
 import java.time.Duration;
 import java.util.List;
@@ -58,12 +57,12 @@ public class Main {
         var nome = nomeOpcao.isEmpty() ? null : nomeOpcao;
 
         robo = configurar(tipo, cor, nome);
-        operacoes = new OperacaoFacade(robo, cor);
+        operacoes = new OperacaoFacade(robo);
 
         robo.cumprimentar();
         aguardar(Duration.ofMillis(500));
 
-        mostrarMenuInicial(cor);
+        mostrarMenuInicial();
     }
 
     private static int lerOpcao(Scanner scanner, String pergunta, List<String> opcoes, CorEnum cor) {
@@ -94,64 +93,46 @@ public class Main {
         }
     }
 
-    private static void mostrarMenuInicial(CorEnum cor) {
-        System.out.println(cor.colorir("============"));
-        System.out.println(cor.colorir("MENU INICIAL"));
-        System.out.println(cor.colorir("============\n"));
+    private static void mostrarMenuInicial() {
+        while (true) {
+            System.out.println(robo.getCor().colorir("============"));
+            System.out.println(robo.getCor().colorir("MENU INICIAL"));
+            System.out.println(robo.getCor().colorir("============\n"));
 
-        int opcaoMenu = lerOpcao(scanner, null, List.of(
-                "Locomover",
-                "Atacar inimigo",
-                "Limpar casa",
-                "Entrar em repouso"), cor);
-        aguardar(Duration.ofMillis(500));
+            int opcaoMenu = lerOpcao(scanner, null, List.of(
+                    "Locomover",
+                    "Atacar inimigo",
+                    "Limpar casa",
+                    "Entrar em repouso"), robo.getCor());
+            aguardar(Duration.ofMillis(500));
 
-        switch (opcaoMenu) {
-            case 1 -> locomover(cor);
-            case 2 -> atacarInimigo(cor);
-            case 3 -> limparCasa(cor);
-            case 4 -> entrarEmRepouso(cor);
+            switch (opcaoMenu) {
+                case 1 -> locomover();
+                case 2 -> operacoes.atacarInimigo();
+                case 3 -> operacoes.limparCasa();
+                case 4 -> operacoes.cochilar(scanner::nextLine);
+            }
         }
     }
 
-    private static void locomover(CorEnum cor) {
-        var direcaoEscolhida = lerOpcao(scanner, "Selecione a direção para seguir.", List.of(
-                "Frente",
-                "Trás",
-                "Esquerda",
-                "Direita",
-                "VOLTAR AO MENU INICIAL"), cor);
+    private static void locomover() {
+        while (true) {
+            int direcao = lerOpcao(scanner, "Selecione a direção para seguir.", List.of(
+                    "Frente",
+                    "Trás",
+                    "Esquerda",
+                    "Direita",
+                    "VOLTAR AO MENU INICIAL"), robo.getCor());
 
-        MovimentoEnum movimento;
-        movimento = switch (direcaoEscolhida) {
-            case 1 -> FRENTE;
-            case 2 -> TRAS;
-            case 3 -> ESQUERDA;
-            case 4 -> DIREITA;
-            default -> null;
-        };
-
-        if (movimento != null) {
-            robo.locomover(movimento);
-
-            locomover(cor);
-        } else {
-            mostrarMenuInicial(cor);
+            switch (direcao) {
+                case 1 -> robo.locomover(FRENTE);
+                case 2 -> robo.locomover(TRAS);
+                case 3 -> robo.locomover(ESQUERDA);
+                case 4 -> robo.locomover(DIREITA);
+                default -> {
+                    return;
+                }
+            }
         }
-    }
-
-    private static void atacarInimigo(CorEnum cor) {
-        operacoes.atacarInimigo();
-        mostrarMenuInicial(cor);
-    }
-
-    private static void limparCasa(CorEnum cor) {
-        operacoes.limparCasa();
-        mostrarMenuInicial(cor);
-    }
-
-    private static void entrarEmRepouso(CorEnum cor) {
-        operacoes.cochilar(scanner);
-        mostrarMenuInicial(cor);
     }
 }

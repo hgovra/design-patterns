@@ -6,17 +6,13 @@ public enum MovimentoEnum {
     FRENTE {
         @Override
         public void andar(CorEnum cor) {
-            falar(cor, "↑");
-            falar(cor, "↑");
-            falar(cor, "↑\n");
+            falar(cor, "↑\n↑\n↑\n");
         }
     },
     TRAS {
         @Override
         public void andar(CorEnum cor) {
-            falar(cor, "↓");
-            falar(cor, "↓");
-            falar(cor, "↓\n");
+            falar(cor, "↓\n↓\n↓\n");
         }
     },
     ESQUERDA {

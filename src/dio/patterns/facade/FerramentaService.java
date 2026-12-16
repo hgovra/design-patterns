@@ -35,7 +35,7 @@ public class FerramentaService {
     public Ferramenta sortearPara(TipoEnum tipo) {
         return switch (tipo) {
             case DOMESTICO -> sortearUtensilio();
-            default -> sortearArma();
+            case MILITAR -> sortearArma();
         };
     }
 }

@@ -1,11 +1,9 @@
 package dio.patterns.facade;
 
-import dio.patterns.singleton.CorEnum;
 import dio.patterns.singleton.Robo;
 
 import java.time.Duration;
 import java.util.Objects;
-import java.util.Scanner;
 
 import static dio.patterns.facade.EsperaUtils.aguardar;
 import static dio.patterns.singleton.TipoEnum.DOMESTICO;
@@ -13,17 +11,16 @@ import static dio.patterns.singleton.TipoEnum.DOMESTICO;
 public class OperacaoFacade {
 
     private final Robo robo;
-    private final CorEnum cor;
     private final RoboCorpApi api;
     private final FerramentaService ferramentas;
 
     /**
      * Construtor completo: todas as dependências vêm de fora (testável)
      */
-    public OperacaoFacade(Robo robo, CorEnum cor, RoboCorpApi api,
+    public OperacaoFacade(Robo robo,
+                          RoboCorpApi api,
                           FerramentaService ferramentas) {
         this.robo = Objects.requireNonNull(robo, "robo é obrigatório");
-        this.cor = Objects.requireNonNull(cor, "cor é obrigatória");
         this.api = Objects.requireNonNull(api, "api é obrigatória");
         this.ferramentas = Objects.requireNonNull(ferramentas, "ferramentas é obrigatório");
     }
@@ -31,8 +28,8 @@ public class OperacaoFacade {
     /**
      * Construtor de conveniência para o uso comum no main
      */
-    public OperacaoFacade(Robo robo, CorEnum cor) {
-        this(robo, cor, new RoboCorpApi(), new FerramentaService());
+    public OperacaoFacade(Robo robo) {
+        this(robo, new RoboCorpApi(), new FerramentaService());
     }
 
     public void limparCasa() {
@@ -42,8 +39,6 @@ public class OperacaoFacade {
         falar(resultadoLimpeza() + "\n");
         aguardar(Duration.ofSeconds(1));
     }
-
-    // ---- detalhes internos, escondidos do cliente ----
 
     public void atacarInimigo() {
         if (!api.verificarPermissaoGovernamental(robo)) {
@@ -58,14 +53,7 @@ public class OperacaoFacade {
         aguardar(Duration.ofSeconds(2));
     }
 
-    private String resultadoLimpeza() {
-        return switch (robo.getTipo()) {
-            case DOMESTICO -> "A casa está limpa.";
-            default -> "A casa não existe mais (nem a sujeira).";
-        };
-    }
-
-    public void cochilar(Scanner scanner) {
+    public void cochilar(Runnable esperarDespertar) {
         Thread roncando = new Thread(() -> {
             try {
                 while (true) {
@@ -77,15 +65,38 @@ public class OperacaoFacade {
             }
         });
 
+        roncando.setDaemon(true);
         roncando.start();
-        scanner.nextLine();
-        roncando.interrupt();
+        try {
+            esperarDespertar.run();
+        } finally {
+            roncando.interrupt();
+        }
+
+        esperarFim(roncando);
 
         String aviso = robo.getTipo() == DOMESTICO ? "Acordei!" : "Pronto para o combate!";
         falar(aviso + "\n");
     }
 
+    // ---- detalhes internos, escondidos do cliente ----
+
+    private String resultadoLimpeza() {
+        return switch (robo.getTipo()) {
+            case DOMESTICO -> "A casa está limpa.";
+            case MILITAR -> "A casa não existe mais (nem a sujeira).";
+        };
+    }
+
     private void falar(String mensagem) {
-        System.out.println(cor.colorir(mensagem));
+        System.out.println(robo.getCor().colorir(mensagem));
+    }
+
+    private void esperarFim(Thread thread) {
+        try {
+            thread.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 }

@@ -33,10 +33,6 @@ public enum CorEnum {
         this.codigoAnsi = codigoAnsi;
     }
 
-    public String getCodigoAnsi() {
-        return codigoAnsi;
-    }
-
     public String colorir(String texto) {
         return codigoAnsi + texto + RESET;
     }
